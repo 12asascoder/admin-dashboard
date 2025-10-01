@@ -30,7 +30,7 @@ const Products = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await axios.get('http://localhost:5001/api/products');
+      const response = await axios.get('/api/products');
       setProducts(response.data);
     } catch (error) {
       console.error('Error fetching products:', error);
@@ -44,9 +44,9 @@ const Products = () => {
     e.preventDefault();
     try {
       if (editingProduct) {
-        await axios.put(`http://localhost:5001/api/products/${editingProduct._id}`, formData);
+        await axios.put(`/api/products/${editingProduct._id}`, formData);
       } else {
-        await axios.post('http://localhost:5001/api/products', formData);
+        await axios.post('/api/products', formData);
       }
       setShowModal(false);
       setEditingProduct(null);
@@ -81,7 +81,7 @@ const Products = () => {
   const handleDelete = async (productId) => {
     if (window.confirm('Are you sure you want to delete this product?')) {
       try {
-        await axios.delete(`http://localhost:5001/api/products/${productId}`);
+        await axios.delete(`/api/products/${productId}`);
         fetchProducts();
       } catch (error) {
         console.error('Error deleting product:', error);

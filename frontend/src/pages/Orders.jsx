@@ -37,7 +37,7 @@ const Orders = () => {
 
   const fetchOrders = async () => {
     try {
-      const response = await axios.get('http://localhost:5001/api/orders');
+      const response = await axios.get('/api/orders');
       setOrders(response.data);
     } catch (error) {
       console.error('Error fetching orders:', error);
@@ -49,7 +49,7 @@ const Orders = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await axios.get('http://localhost:5001/api/products');
+      const response = await axios.get('/api/products');
       setProducts(response.data);
     } catch (error) {
       console.error('Error fetching products:', error);
@@ -58,7 +58,7 @@ const Orders = () => {
 
   const fetchUsers = async () => {
     try {
-      const response = await axios.get('http://localhost:5001/api/users');
+      const response = await axios.get('/api/users');
       setUsers(response.data);
     } catch (error) {
       console.error('Error fetching users:', error);
@@ -67,7 +67,7 @@ const Orders = () => {
 
   const handleStatusUpdate = async (orderId, newStatus) => {
     try {
-        await axios.put(`http://localhost:5001/api/orders/${orderId}/status`, {
+        await axios.put(`/api/orders/${orderId}/status`, {
         status: newStatus,
       });
       fetchOrders();
@@ -79,7 +79,7 @@ const Orders = () => {
 
   const handleViewOrder = async (orderId) => {
     try {
-      const response = await axios.get(`http://localhost:5001/api/orders/${orderId}`);
+      const response = await axios.get(`/api/orders/${orderId}`);
       setSelectedOrder(response.data);
       setShowModal(true);
     } catch (error) {
@@ -110,7 +110,7 @@ const Orders = () => {
         })
       };
 
-      await axios.post('http://localhost:5001/api/orders', orderData);
+      await axios.post('/api/orders', orderData);
       setShowCreateModal(false);
       setNewOrder({
         userId: '',
