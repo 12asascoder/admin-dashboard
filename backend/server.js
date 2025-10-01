@@ -319,6 +319,58 @@ app.get('/api/orders/:id', authenticateToken, requireAdmin, async (req, res) => 
   }
 });
 
+// Create Order
+app.post('/api/orders', authenticateToken, requireAdmin, async (req, res) => {
+  try {
+    const { userId, products = [], shippingAddress } = req.body;
+
+    if (!userId || !Array.isArray(products) || products.length === 0) {
+      return res.status(400).json({ message: 'userId and products are required' });
+    }
+
+    const user = await User.findById(userId).select('name email');
+    if (!user) {
+      return res.status(400).json({ message: 'Invalid userId' });
+    }
+
+    // Load product docs and compute total
+    let totalAmount = 0;
+    const normalizedItems = [];
+
+    for (const item of products) {
+      const { productId, quantity } = item || {};
+      if (!productId || !quantity || quantity <= 0) {
+        return res.status(400).json({ message: 'Each product must include productId and positive quantity' });
+      }
+      const productDoc = await Product.findById(productId).select('price name');
+      if (!productDoc) {
+        return res.status(400).json({ message: `Invalid productId: ${productId}` });
+      }
+      const price = Number(productDoc.price) || 0;
+      totalAmount += price * quantity;
+      normalizedItems.push({ productId, quantity, price });
+    }
+
+    const order = new Order({
+      userId: user._id,
+      products: normalizedItems,
+      totalAmount,
+      status: 'pending',
+      shippingAddress,
+    });
+
+    await order.save();
+
+    const populated = await Order.findById(order._id)
+      .populate('userId', 'name email')
+      .populate('products.productId', 'name price');
+
+    res.status(201).json({ message: 'Order created successfully', order: populated });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+});
+
 app.put('/api/orders/:id/status', authenticateToken, requireAdmin, async (req, res) => {
   try {
     const { status } = req.body;
