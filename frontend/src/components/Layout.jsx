@@ -36,7 +36,7 @@ const Layout = ({ children }) => {
       {/* Mobile sidebar */}
       <div className={`fixed inset-0 z-50 lg:hidden ${sidebarOpen ? 'block' : 'hidden'}`}>
         <div className="fixed inset-0 bg-gray-600 bg-opacity-75" onClick={() => setSidebarOpen(false)} />
-        <div className="fixed inset-y-0 left-0 flex w-64 flex-col bg-white/90 backdrop-blur-sm shadow-xl border-r border-white/20">
+        <div className="fixed inset-y-0 left-0 flex w-64 sm:w-72 flex-col bg-white/90 backdrop-blur-sm shadow-xl border-r border-white/20">
           <div className="flex h-16 items-center justify-between px-4">
             <h1 className="text-xl font-bold text-gray-900">Admin Dashboard</h1>
             <button
